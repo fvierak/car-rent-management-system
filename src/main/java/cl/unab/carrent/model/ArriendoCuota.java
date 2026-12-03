@@ -9,11 +9,8 @@ public class ArriendoCuota {
     // numArriendo;
     // precioDia;
     
-    public ArriendoCuota(Arriendo arriendo, int cantCuotas) {
+    public ArriendoCuota(int cantCuotas) {
 
-        int numArriendo = arriendo.getNumArriendo();
-        String fechaArriendo = arriendo.getFecArr();
-        int dias = arriendo.getDiasArriendo();
         this.cantCuotas = cantCuotas;
     }
 
@@ -30,7 +27,7 @@ public class ArriendoCuota {
 
             vehiculo.setCondicion('A');
             arriendo.setListaCuotas(generarCuotas(arriendo, precioDia, cantCuotas));
-            
+
             return true;
         } else {
 

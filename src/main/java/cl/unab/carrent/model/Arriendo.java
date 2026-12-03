@@ -72,6 +72,10 @@ public class Arriendo {
         return montoArriendo;
     }
 
+    public ArrayList<CuotaArriendo> getListaCuotas() {
+        return listaCuotas;
+    }
+
     public void setDiasArriendo(int diasArriendo) {
         this.diasArriendo = diasArriendo;
     }
