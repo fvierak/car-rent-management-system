@@ -34,7 +34,7 @@ public class Cliente {
         this.nombre = nombre;
     }
 
-    public boolean isVigente() {
+    public boolean getVigente() {
         return vigente;
     }
 
