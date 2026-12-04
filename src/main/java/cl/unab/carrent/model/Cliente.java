@@ -6,11 +6,11 @@ public class Cliente {
     private String nombre;
     private boolean vigente;
 
-    public Cliente(String cedula, String nombre, boolean vigente) {
+    public Cliente(String cedula, String nombre) {
 
         this.cedula = cedula;
         this.nombre = nombre;
-        this.vigente = vigente;
+        this.vigente = true;
     }
 
     @Override
