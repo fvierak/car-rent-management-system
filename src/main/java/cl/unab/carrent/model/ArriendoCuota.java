@@ -11,7 +11,8 @@ public class ArriendoCuota extends Arriendo{
 
         super(numArriendo, fecArr, diasArriendo);
         this.cantCuotas = cantCuotas;
-        this.ingresarArriendoConCuota(cantCuotas);
+        this.listaCuotas = new ArrayList<>();
+        // this.ingresarArriendoConCuota(cantCuotas);
     }
 
     public boolean ingresarArriendoConCuota(int precioDia) {
@@ -23,10 +24,24 @@ public class ArriendoCuota extends Arriendo{
 
         // TODO: Guardar info en el sistema
 
+        // Validar cantidad de cuotas
+        if (validarCantCuotas(cantCuotas) != true) {
+
+            return false;
+        }
+
+        // Validar precio diario
+        if (validarPrecioDiario(precioDia) != true) {
+            
+            return false;
+        }
+
         if (this.evaluarArriendo() == true) {
 
-            this.getVehiculo().setCondicion('A');
+            // Generar las cuotas del arriendo
             this.listaCuotas = this.generarCuotas(precioDia);
+            // Cambiar la condición del vehículo
+            this.getVehiculo().setCondicion('A');
 
             return true;
         } else {
@@ -47,9 +62,10 @@ public class ArriendoCuota extends Arriendo{
 
         
         // crear array (de cuotasArriendo) donde irán las cuotas -> listaCuotas
-        ArrayList<CuotaArriendo> listaCuotas = new ArrayList<>();
+        ArrayList<CuotaArriendo> cuotasGeneradas = new ArrayList<>();
 
         // monto individual de cada cuota
+        // TODO: Implementar división de doubles. Se pierde plata dividiendo enteros.
         int montoIndividual = this.obtenerMontoApagar(precioDia) / cantCuotas;
 
         for (int i = 0; i < cantCuotas; i++) {
@@ -59,15 +75,35 @@ public class ArriendoCuota extends Arriendo{
             // cuotaArriendo.setValorCuota(montoIndividual);
             // cuotaArriendo.setPagada(false);
 
-            listaCuotas.add(cuotaArriendo);
+            cuotasGeneradas.add(cuotaArriendo);
         }
 
-        return listaCuotas;
+        return cuotasGeneradas;
+    }
+
+    public boolean validarCantCuotas(int cantCuotas) {
+        
+        if (cantCuotas < 1 || cantCuotas > 6) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    public boolean validarPrecioDiario(int precioDia) {
+
+        if (precioDia <= 0) {
+
+            return false;
+        } else {
+
+            return true;
+        }
     }
     
     @Override
     public String toString() {
-        return "ArriendoCuota [cantCuotas=" + cantCuotas + "]";
+        return "ArriendoCuota [cantCuotas=" + cantCuotas + ", listaCuotas=" + listaCuotas.toString() + "]";
     }
 
     public void setCantCuotas(int cantCuotas) {
