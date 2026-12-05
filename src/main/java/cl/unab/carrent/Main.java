@@ -1,5 +1,9 @@
 package cl.unab.carrent;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+import cl.unab.carrent.model.Arriendo;
 import cl.unab.carrent.model.Cliente;
 import cl.unab.carrent.model.Vehiculo;
 
@@ -21,6 +25,20 @@ public class Main {
         Cliente cliente = new Cliente("17958873-0", "Felipe Viera Klein");
 
         // Simular arriendo
+
+        int precioDia = 2500;
+
+        // Fecha de hoy en formato usado en Chile
+        LocalDate fechaHoy = LocalDate.now();
+
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
+        String fecha = fechaHoy.format(formato);
+
+        // Arriendo
+        Arriendo arriendo = new Arriendo(1, fecha, 10);
+
+        
 
     }
 }

@@ -16,10 +16,15 @@ public class Arriendo {
     // Lo borré para hacerlo calzar con el diagrama UML. 
     public Arriendo(int numArriendo, String fecArr, int diasArriendo) {
         
-        this.numArriendo = numArriendo;
-        this.fecArr = fecArr;
-        this.diasArriendo = diasArriendo;
-        // precioDia?
+        if (evaluarArriendo()){
+
+            this.numArriendo = numArriendo;
+            this.fecArr = fecArr;
+            this.diasArriendo = diasArriendo;
+            System.out.println("Arriendo válido.");
+        } else {
+            System.out.println("Arriendo no válido");
+        }
     }
 
     public int obtenerMontoApagar(int precioDia) {
@@ -37,10 +42,17 @@ public class Arriendo {
         if (cliente.getVigente() == true && vehiculo.getCondicion() == 'D') {
 
             return true;
-        } else {
+        } else if (cliente.getVigente() == false) {
 
+            System.out.println("Cliente no se encuentra vigente.");
+            return false;
+        } else if (vehiculo.getCondicion() != 'D') {
+
+            System.out.println("Vehículo no se encuentra disponible.");
             return false;
         }
+        
+        return false;
     }
 
     @Override
