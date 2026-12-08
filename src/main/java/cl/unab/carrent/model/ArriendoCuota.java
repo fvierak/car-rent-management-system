@@ -12,6 +12,7 @@ public class ArriendoCuota extends Arriendo{
         super(numArriendo, fecArr, diasArriendo);
         this.cantCuotas = cantCuotas;
         this.listaCuotas = new ArrayList<>();
+        // cliente = this.getCliente();
         // this.ingresarArriendoConCuota(cantCuotas);
     }
 
@@ -21,31 +22,35 @@ public class ArriendoCuota extends Arriendo{
         // En el caso de que la operación sea exitosa, este método automáticamente dejará el vehículo arrendado con condición A 
         // y para aplicar correctamente la relación compuesta entre los objetos arriendo y cuotas, 
         // asignará las cuotas respectivas del arriendo invocando la función generarCuotas().
-
+        System.out.println("Ingresando a función ingresarArriendoConCuota... ");
         // TODO: Guardar info en el sistema
 
         // Validar cantidad de cuotas
         if (validarCantCuotas(cantCuotas) != true) {
 
+            System.out.println("Cantidad de cuotas no válidas");
             return false;
         }
 
         // Validar precio diario
         if (validarPrecioDiario(precioDia) != true) {
             
+            System.out.println("Precio diario no válido");
             return false;
         }
 
         if (this.evaluarArriendo() == true) {
-
+            System.out.println("Arriendo válido: Generando cuotas y cambiando condición de vehículo...");
             // Generar las cuotas del arriendo
             this.listaCuotas = this.generarCuotas(precioDia);
+            System.out.println("Cuotas generadas.");
             // Cambiar la condición del vehículo
             this.getVehiculo().setCondicion('A');
-
+            System.out.println("Condición de vehiculo: " + this.getVehiculo().getCondicion());
             return true;
         } else {
 
+            System.out.println("Arriendo no válido");
             return false;
         }
     }

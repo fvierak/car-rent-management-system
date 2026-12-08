@@ -16,22 +16,21 @@ public class Arriendo {
     // Lo borré para hacerlo calzar con el diagrama UML. 
     public Arriendo(int numArriendo, String fecArr, int diasArriendo) {
         
-        if (evaluarArriendo()){
-
-            this.numArriendo = numArriendo;
-            this.fecArr = fecArr;
-            this.diasArriendo = diasArriendo;
-            System.out.println("Arriendo válido.");
-        } else {
-            System.out.println("Arriendo no válido");
-        }
+        this.numArriendo = numArriendo;
+        this.fecArr = fecArr;
+        this.diasArriendo = diasArriendo;
+        // this.cliente = cliente;
+        // this.vehiculo = vehiculo;
     }
 
     public int obtenerMontoApagar(int precioDia) {
         // Este método calcula y entrega el monto del arriendo instanciado multiplicando el número de días por el precio diario. 
         // Este precio lo indica el usuario una vez que se ingresa un arriendo al sistema.
 
-        return precioDia * diasArriendo;
+        int montoApagar = precioDia * this.diasArriendo;
+
+        System.out.println("Monto a pagar:" + montoApagar);
+        return montoApagar;
     }
 
     public boolean evaluarArriendo() {
@@ -39,20 +38,41 @@ public class Arriendo {
         // y que el vehículo de este mismo arriendo tenga condición D (disponible). 
         // El método retorna un true (si está ok) o false (si no es posible arrendar).
 
-        if (cliente.getVigente() == true && vehiculo.getCondicion() == 'D') {
 
-            return true;
-        } else if (cliente.getVigente() == false) {
+        // Validar que exista un cliente
+        if (this.getCliente() == null) {
+            System.out.println("No se ha asignado un cliente.");
+            return false;
+        }
 
+        // Validar que exista un vehículo
+        if (this.getVehiculo() == null) {
+            System.out.println("No se ha asignado un vehículo.");
+            return false;
+        }
+
+        // Prints de debugging
+        System.out.println("Vigencia cliente: " 
+            + this.getCliente().getVigente());
+
+        System.out.println("Disponibilidad vehículo: " 
+            + this.getVehiculo().getCondicion());
+
+        // Validar vigencia
+        if (!this.getCliente().getVigente()) {
             System.out.println("Cliente no se encuentra vigente.");
             return false;
-        } else if (vehiculo.getCondicion() != 'D') {
+        }
 
+        // Validar disponibilidad
+        if (this.getVehiculo().getCondicion() != 'D') {
             System.out.println("Vehículo no se encuentra disponible.");
             return false;
         }
-        
-        return false;
+               
+        System.out.println("Arriendo válido.");
+
+        return true;
     }
 
     @Override
@@ -91,5 +111,13 @@ public class Arriendo {
 
     public void setNumArriendo(int numArriendo) {
         this.numArriendo = numArriendo;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
+    public void setVehiculo(Vehiculo vehiculo) {
+        this.vehiculo = vehiculo;
     }
 }
