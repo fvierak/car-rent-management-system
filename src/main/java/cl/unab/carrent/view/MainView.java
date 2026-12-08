@@ -58,7 +58,8 @@ public class MainView extends JFrame{
 
         btnArriendoCuota.addActionListener(e -> {
 
-            
+            ArriendoConCuotaView arriendoConCuotaView = new ArriendoConCuotaView(this);
+            arriendoConCuotaView.setVisible(true); 
         });
 
         btnPagarCuota.addActionListener(e -> {
