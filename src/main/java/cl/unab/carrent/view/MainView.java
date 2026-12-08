@@ -4,7 +4,11 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
+
+import java.awt.BorderLayout;
 import java.awt.GridLayout;
 
 public class MainView extends JFrame{
@@ -30,7 +34,7 @@ public class MainView extends JFrame{
         panel.setLayout(new GridLayout(4,1,10,10));
 
         // Creamos los elementos de la interfaz
-        JLabel titulo = new JLabel("Menú principal");
+        JLabel titulo = new JLabel("Menú principal", SwingConstants.CENTER);
 
         JButton btnCliente = new JButton("Nuevo Cliente");
         JButton btnArriendoCuota = new JButton("Nuevo Arriendo con Cuota");
