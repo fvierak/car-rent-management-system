@@ -1,6 +1,7 @@
 package cl.unab.carrent.view;
 
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 // import javax.swing.JLabel;
@@ -25,7 +26,7 @@ public class MainView extends JFrame{
     private final MusicPlayer musica = new MusicPlayer();
     private final LogoPanel logo = new LogoPanel();
 
-    private static final float VOLUMEN_INICIAL = 0.4f;
+    private static final float VOLUMEN_INICIAL = 0.5f;
     private static final float FACTOR_DUCKING = 0.25f;
     // private static final int DURACION_FADE_IN = 2000;
 
@@ -101,36 +102,18 @@ public class MainView extends JFrame{
         // Configuramos los eventos
         btnCliente.addActionListener(e -> {
             
-            musica.detener();
-            logo.detener();
-
-            try {
-                ClienteView ventana = new ClienteView(this);
-                ventana.setVisible(true);
-
-            } finally {
-                logo.iniciar();
-                musica.reproducir(MUSICA_MENU);
-            }
+            abrirVentana(new ClienteView(this));
         });
 
         btnArriendoCuota.addActionListener(e -> {
 
-            musica.detener();
-            logo.detener();
-
-            try {
-                ArriendoConCuotaView arriendoConCuotaView = new ArriendoConCuotaView(this);
-                arriendoConCuotaView.setVisible(true); 
-            } finally {
-                logo.iniciar();
-                musica.reproducir(MUSICA_MENU);
-            }
+            abrirVentana(new ArriendoConCuotaView(this));
         });
 
         btnPagarCuota.addActionListener(e -> {
 
             // TODO: IMPLEMENTAR
+            // abrirVentana(new PagarCuotaView(this));
         });
 
         // Liberar recursos al cerrar la aplicación
@@ -167,20 +150,46 @@ public class MainView extends JFrame{
 
         // Ajustar tamaño y centrar ventana
         pack();
-        setLocationRelativeTo(null);
-
-        // Iniciar animación y música
-        logo.iniciar();
-        musica.reproducir(MUSICA_MENU);
+        setLocationRelativeTo(null);        
 
         // Iniciar animación
         logo.iniciar();
 
         // Iniciar música sin volumen
-        musica.setVolumen(VOLUMEN_INICIAL); // NOTA: por ahora iniciaré con 40% de volumen, pero si quisiera sin, hay que reemplazar por 0.0f
+        musica.setVolumen(VOLUMEN_INICIAL); // NOTA: por ahora iniciaré con 50% de volumen, pero si quisiera iniciar sin volumen, hay que reemplazar por 0.0f
+        musica.reproducir(MUSICA_MENU);
+        
         // musica.reproducir(MUSICA_MENU);
 
         // Aumentar progresivamente el volumen
         // musica.fadeIn(VOLUMEN_INICIAL, DURACION_FADE_IN); // NOTA: Por ahora, no usaré fade in.
+    }
+
+    /**
+     * Abre un diálogo modal, reduce temporalmente el volumen
+     * de la música y detiene la animación del menú.
+     */
+    private void abrirVentana(JDialog ventana) {
+
+        // Guardar el volumen configurado por el usuario
+        float volumenAnterior = musica.getVolumen();
+
+        // Aplicar audio ducking
+        musica.setVolumen(volumenAnterior * FACTOR_DUCKING);
+
+        // Detener la animación
+        logo.detener();
+
+        try {
+            ventana.setVisible(true);
+
+        } finally {
+
+            // Restaurar el volumen anterior
+            musica.setVolumen(volumenAnterior);
+
+            // Reanudar la animación
+            logo.iniciar();
+        }
     }
 }
