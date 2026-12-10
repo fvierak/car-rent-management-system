@@ -2,8 +2,11 @@ package cl.unab.carrent.view;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 // import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JSlider;
+import javax.swing.JToggleButton;
 // import javax.swing.SwingConstants;
 // import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
@@ -12,6 +15,7 @@ import cl.unab.carrent.audio.MusicPlayer;
 import cl.unab.carrent.view.components.LogoPanel;
 
 import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -52,6 +56,25 @@ public class MainView extends JFrame{
         // menu.setLayout(new GridLayout(4,1,10,10));
 
         // Creación de botones
+
+        // Panel de controles de audio
+        JPanel panelAudio = new JPanel(new FlowLayout());
+
+        // Botón para silenciar y activar sonido
+        JToggleButton btnMute = new JToggleButton("Silenciar");
+
+        // Slider de volumen
+        JSlider sliderVolumen = new JSlider(
+            0,
+            100,
+            Math.round(VOLUMEN_INICIAL * 100)
+        );
+
+        // Etiqueta con el volumen actual
+        JLabel lblVolumen = new JLabel(
+            sliderVolumen.getValue() + "%"
+        );
+
         // JLabel titulo = new JLabel("Menú principal", SwingConstants.CENTER);
 
         JButton btnCliente = new JButton("Nuevo Cliente");
@@ -66,6 +89,14 @@ public class MainView extends JFrame{
 
         // Incorporamos el menu a la ventana
         add(menu, BorderLayout.CENTER);
+
+        // Incorporar componentes de audio al panel
+        panelAudio.add(btnMute);
+        panelAudio.add(sliderVolumen);
+        panelAudio.add(lblVolumen);
+
+        // Incorporar panel a la ventana
+        add(panelAudio, BorderLayout.SOUTH);
 
         // Configuramos los eventos
         btnCliente.addActionListener(e -> {
@@ -110,6 +141,28 @@ public class MainView extends JFrame{
                 musica.detener();
                 logo.detener();
             }
+        });
+
+        // Configuración del evento de silencio
+        btnMute.addActionListener(e -> {
+
+            musica.setMute(btnMute.isSelected());
+
+            if (btnMute.isSelected()) {
+                btnMute.setText("Activar sonido");
+            } else {
+                btnMute.setText("Silenciar");
+            }
+        });
+
+        // Configuración del evento de volumen
+        sliderVolumen.addChangeListener(e -> {
+
+            float volumen = sliderVolumen.getValue() / 100.0f;
+
+            musica.setVolumen(volumen);
+
+            lblVolumen.setText(sliderVolumen.getValue() + "%");
         });
 
         // Ajustar tamaño y centrar ventana
