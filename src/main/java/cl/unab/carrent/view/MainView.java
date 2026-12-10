@@ -2,69 +2,118 @@ package cl.unab.carrent.view;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
+// import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.SwingConstants;
-import javax.swing.border.Border;
+// import javax.swing.SwingConstants;
+// import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
+
+import cl.unab.carrent.audio.MusicPlayer;
+import cl.unab.carrent.view.components.LogoPanel;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 public class MainView extends JFrame{
+
+    private final MusicPlayer musica = new MusicPlayer();
+    private final LogoPanel logo = new LogoPanel();
+
+    private static final String MUSICA_MENU =
+            "/audio/a_synthetic_device.wav";
 
 
     public MainView() {
 
-        // TODO: Poner un video en ASCII con música como los emuladores antiguos.
-        
+        super("Car Rent");
+
         // Config de la ventana
-        setTitle("Car-Rent");
-        setSize(400,350);
+        // setTitle("Car-Rent");
+        // setSize(400,350);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        // Panel que contendrá los componentes
-        JPanel panel = new JPanel();
+        // Panel animado superior
+        add(logo, BorderLayout.NORTH);
+
+        // Panel que contendrá los botones
+        JPanel menu = new JPanel(new GridLayout(0, 1, 0, 10));
 
         // Márgenes internos del panel
-        panel.setBorder(new EmptyBorder(20,30,20,30));
+        menu.setBorder(new EmptyBorder(15, 20, 15, 20));
 
         // Se organizan los componentes en 4 filas (una para cada elemento)
-        panel.setLayout(new GridLayout(4,1,10,10));
+        // menu.setLayout(new GridLayout(4,1,10,10));
 
-        // Creamos los elementos de la interfaz
-        JLabel titulo = new JLabel("Menú principal", SwingConstants.CENTER);
+        // Creación de botones
+        // JLabel titulo = new JLabel("Menú principal", SwingConstants.CENTER);
 
         JButton btnCliente = new JButton("Nuevo Cliente");
         JButton btnArriendoCuota = new JButton("Nuevo Arriendo con Cuota");
         JButton btnPagarCuota = new JButton("Pagar Cuota");
 
-        // Agregamos los elementos al panel
-        panel.add(titulo);
-        panel.add(btnCliente);
-        panel.add(btnArriendoCuota);
-        panel.add(btnPagarCuota);
+        // Agregamos los botones al panel
+        // menu.add(titulo);
+        menu.add(btnCliente);
+        menu.add(btnArriendoCuota);
+        menu.add(btnPagarCuota);
 
-        // Incorporamos el panel a la ventana
-        add(panel);
+        // Incorporamos el menu a la ventana
+        add(menu, BorderLayout.CENTER);
 
-        // Configuramos cada botón
+        // Configuramos los eventos
         btnCliente.addActionListener(e -> {
             
-            ClienteView clienteView = new ClienteView(this);
-            clienteView.setVisible(true);
+            musica.detener();
+            logo.detener();
+
+            try {
+                ClienteView ventana = new ClienteView(this);
+                ventana.setVisible(true);
+
+            } finally {
+                logo.iniciar();
+                musica.reproducir(MUSICA_MENU);
+            }
         });
 
         btnArriendoCuota.addActionListener(e -> {
 
-            ArriendoConCuotaView arriendoConCuotaView = new ArriendoConCuotaView(this);
-            arriendoConCuotaView.setVisible(true); 
+            musica.detener();
+            logo.detener();
+
+            try {
+                ArriendoConCuotaView arriendoConCuotaView = new ArriendoConCuotaView(this);
+                arriendoConCuotaView.setVisible(true); 
+            } finally {
+                logo.iniciar();
+                musica.reproducir(MUSICA_MENU);
+            }
         });
 
         btnPagarCuota.addActionListener(e -> {
 
-            
+            // TODO: IMPLEMENTAR
         });
+
+        // Liberar recursos al cerrar la aplicación
+        addWindowListener(new WindowAdapter() {
+
+            @Override
+            public void windowClosing(WindowEvent e) {
+                musica.detener();
+                logo.detener();
+            }
+        });
+
+        // Ajustar tamaño y centrar ventana
+        pack();
+        setLocationRelativeTo(null);
+
+        // Iniciar animación y música
+        logo.iniciar();
+        musica.reproducir(MUSICA_MENU);
     }
 }
