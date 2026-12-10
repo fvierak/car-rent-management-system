@@ -21,6 +21,10 @@ public class MainView extends JFrame{
     private final MusicPlayer musica = new MusicPlayer();
     private final LogoPanel logo = new LogoPanel();
 
+    private static final float VOLUMEN_INICIAL = 0.4f;
+    private static final float FACTOR_DUCKING = 0.25f;
+    // private static final int DURACION_FADE_IN = 2000;
+
     private static final String MUSICA_MENU =
             "/audio/a_synthetic_device.wav";
 
@@ -115,5 +119,15 @@ public class MainView extends JFrame{
         // Iniciar animación y música
         logo.iniciar();
         musica.reproducir(MUSICA_MENU);
+
+        // Iniciar animación
+        logo.iniciar();
+
+        // Iniciar música sin volumen
+        musica.setVolumen(VOLUMEN_INICIAL); // NOTA: por ahora iniciaré con 40% de volumen, pero si quisiera sin, hay que reemplazar por 0.0f
+        // musica.reproducir(MUSICA_MENU);
+
+        // Aumentar progresivamente el volumen
+        // musica.fadeIn(VOLUMEN_INICIAL, DURACION_FADE_IN); // NOTA: Por ahora, no usaré fade in.
     }
 }

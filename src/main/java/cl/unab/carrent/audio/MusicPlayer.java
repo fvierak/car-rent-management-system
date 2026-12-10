@@ -67,6 +67,36 @@ public class MusicPlayer {
         }
     }
 
+    public void fadeIn(float volumenObjetivo, int duracionMs) {
+
+        int intervalo = 25;
+        long inicio = System.nanoTime();
+
+        setVolumen(0.0f);
+
+        javax.swing.Timer timer = new javax.swing.Timer(
+            intervalo, null
+        );
+
+        timer.addActionListener(e -> {
+
+            double transcurrido =
+                (System.nanoTime() - inicio) / 1_000_000.0;
+
+            float progreso = (float) Math.min(
+                1.0, transcurrido / duracionMs
+            );
+
+            setVolumen(volumenObjetivo * progreso);
+
+            if (progreso >= 1.0f) {
+                timer.stop();
+            }
+        });
+
+        timer.start();
+    }
+
     public void setVolumen(float volumen) {
 
         // Limitar el volumen entre 0 y 1
