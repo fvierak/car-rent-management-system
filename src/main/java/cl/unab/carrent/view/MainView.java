@@ -4,12 +4,9 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-// import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSlider;
 import javax.swing.JToggleButton;
-// import javax.swing.SwingConstants;
-// import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 
 import cl.unab.carrent.audio.MusicPlayer;
@@ -112,8 +109,7 @@ public class MainView extends JFrame{
 
         btnPagarCuota.addActionListener(e -> {
 
-            // TODO: IMPLEMENTAR
-            // abrirVentana(new PagarCuotaView(this));
+            abrirVentana(new PagarCuotaView(this));
         });
 
         // Liberar recursos al cerrar la aplicación
