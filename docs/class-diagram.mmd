@@ -1,0 +1,108 @@
+classDiagram
+    direction LR
+
+    class Main {
+        +main(String[] args)$
+    }
+    class MainView {
+        -abrirVentana(JDialog ventana)
+    }
+    class ClienteView {
+        +emitirMensaje(String mensaje, int tipo)
+    }
+    class ArriendoConCuotaView {
+        -ArriendoCuota arriendoActual
+        -actualizarTabla(ArriendoCuota arriendo)
+    }
+    class PagarCuotaView {
+        -cargarArriendosDelCliente()
+        -cargarCuotas(ArriendoCuota arriendo)
+        -realizarPago()
+    }
+    class LogoPanel {
+        -Timer timer
+        +iniciar()
+        +detener()
+        #paintComponent(Graphics g)
+    }
+    class MusicPlayer {
+        -Clip clip
+        +reproducir(String ruta)
+        +setVolumen(float volumen)
+        +setMute(boolean muted)
+        +detener()
+    }
+    class CsvRepository {
+        -Path clientesArchivo
+        -Path vehiculosArchivo
+        -Path arriendosArchivo
+        -Path cuotasArchivo
+        +cargarClientes() ArrayList~Cliente~
+        +cargarVehiculos() ArrayList~Vehiculo~
+        +cargarArriendos(ArrayList~Cliente~ clientes, ArrayList~Vehiculo~ vehiculos) ArrayList~ArriendoCuota~
+        +guardarClientes(ArrayList~Cliente~ clientes)
+        +guardarVehiculos(ArrayList~Vehiculo~ vehiculos)
+        +guardarArriendos(ArrayList~ArriendoCuota~ arriendos)
+    }
+    class Cliente {
+        -String cedula
+        -String nombre
+        -boolean vigente
+        +validarCedula(String cedula) boolean
+        +validarNombre(String nombre) boolean
+    }
+    class Vehiculo {
+        -String patente
+        -char condicion
+        +validarCondicion(char condicion) boolean
+        +setCondicion(char condicion)
+    }
+    class Arriendo {
+        -int numArriendo
+        -String fecArr
+        -int diasArriendo
+        +evaluarArriendo() boolean
+        +obtenerMontoApagar(int precioDia) int
+        +validarFechaArriendo(String fecha) boolean
+    }
+    class ArriendoCuota {
+        -int cantCuotas
+        -int precioDia
+        -ArrayList~CuotaArriendo~ listaCuotas
+        +ingresarArriendoConCuota(int precioDia) boolean
+        +generarCuotas(int precioDia) ArrayList~CuotaArriendo~
+        +validarCantCuotas(int cantCuotas) boolean
+    }
+    class CuotaArriendo {
+        -int numCuota
+        -int valorCuota
+        -boolean pagada
+        +pagarCuota(int cuotaApagar) boolean
+        +isPagada() boolean
+    }
+
+    Arriendo <|-- ArriendoCuota
+    Arriendo "0..*" --> "0..1" Cliente : cliente
+    Arriendo "0..*" --> "0..1" Vehiculo : vehiculo
+    ArriendoCuota "1" *-- "0..*" CuotaArriendo : cuotas
+    note for ArriendoCuota "Cada alta exitosa genera de 1 a 6 cuotas."
+
+    Main ..> MainView : inicia
+    Main ..> CsvRepository : carga datos
+    MainView ..> ClienteView : abre
+    MainView ..> ArriendoConCuotaView : abre
+    MainView ..> PagarCuotaView : abre
+    ArriendoConCuotaView ..> ClienteView : abre
+    MainView *-- "1" LogoPanel : logo
+    MainView *-- "1" MusicPlayer : musica
+
+    ClienteView ..> Cliente : registra
+    ArriendoConCuotaView ..> ArriendoCuota : registra
+    PagarCuotaView ..> CuotaArriendo : paga
+    ClienteView ..> CsvRepository : guarda
+    ArriendoConCuotaView ..> CsvRepository : guarda
+    PagarCuotaView ..> CsvRepository : guarda
+    CsvRepository ..> Cliente : carga y guarda
+    CsvRepository ..> Vehiculo : carga y guarda
+    CsvRepository ..> ArriendoCuota : reconstruye
+    CsvRepository ..> CuotaArriendo : reconstruye
