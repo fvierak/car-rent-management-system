@@ -1,0 +1,7 @@
+numArriendo,numCuota,valorCuota,pagada
+1,1,750000,true
+1,2,750000,true
+1,3,750000,false
+1,4,750000,false
+1,5,750000,false
+1,6,750000,false

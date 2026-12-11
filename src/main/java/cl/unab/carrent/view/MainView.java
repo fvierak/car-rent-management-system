@@ -1,120 +1,102 @@
 package cl.unab.carrent.view;
 
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.util.ArrayList;
+
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JSlider;
 import javax.swing.JToggleButton;
 import javax.swing.border.EmptyBorder;
 
 import cl.unab.carrent.audio.MusicPlayer;
+import cl.unab.carrent.model.ArriendoCuota;
+import cl.unab.carrent.model.Cliente;
+import cl.unab.carrent.model.Vehiculo;
+import cl.unab.carrent.repository.CsvRepository;
 import cl.unab.carrent.view.components.LogoPanel;
 
-import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
-
-public class MainView extends JFrame{
+public class MainView extends JFrame {
 
     private final MusicPlayer musica = new MusicPlayer();
     private final LogoPanel logo = new LogoPanel();
+    private final ArrayList<Cliente> clientes;
+    private final ArrayList<Vehiculo> vehiculos;
+    private final ArrayList<ArriendoCuota> arriendos;
+    private final CsvRepository repository;
 
     private static final float VOLUMEN_INICIAL = 0.5f;
     private static final float FACTOR_DUCKING = 0.25f;
-    // private static final int DURACION_FADE_IN = 2000;
+    private static final String MUSICA_MENU = "/audio/a_synthetic_device.wav";
 
-    private static final String MUSICA_MENU =
-            "/audio/a_synthetic_device.wav";
-
-
-    public MainView() {
-
+    public MainView(ArrayList<Cliente> clientes, ArrayList<Vehiculo> vehiculos,
+            ArrayList<ArriendoCuota> arriendos, CsvRepository repository) {
         super("Car Rent");
+        this.clientes = clientes;
+        this.vehiculos = vehiculos;
+        this.arriendos = arriendos;
+        this.repository = repository;
 
-        // Config de la ventana
-        // setTitle("Car-Rent");
-        // setSize(400,350);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
-
-        // Panel animado superior
         add(logo, BorderLayout.NORTH);
 
-        // Panel que contendrá los botones
         JPanel menu = new JPanel(new GridLayout(0, 1, 0, 10));
-
-        // Márgenes internos del panel
         menu.setBorder(new EmptyBorder(15, 20, 15, 20));
-
-        // Se organizan los componentes en 4 filas (una para cada elemento)
-        // menu.setLayout(new GridLayout(4,1,10,10));
-
-        // Creación de botones
-
-        // Panel de controles de audio
-        JPanel panelAudio = new JPanel(new FlowLayout());
-
-        // Botón para silenciar y activar sonido
-        JToggleButton btnMute = new JToggleButton("Silenciar");
-
-        // Slider de volumen
-        JSlider sliderVolumen = new JSlider(
-            0,
-            100,
-            Math.round(VOLUMEN_INICIAL * 100)
-        );
-
-        // Etiqueta con el volumen actual
-        JLabel lblVolumen = new JLabel(
-            sliderVolumen.getValue() + "%"
-        );
-
-        // JLabel titulo = new JLabel("Menú principal", SwingConstants.CENTER);
 
         JButton btnCliente = new JButton("Nuevo Cliente");
         JButton btnArriendoCuota = new JButton("Nuevo Arriendo con Cuota");
         JButton btnPagarCuota = new JButton("Pagar Cuota");
-
-        // Agregamos los botones al panel
-        // menu.add(titulo);
         menu.add(btnCliente);
         menu.add(btnArriendoCuota);
         menu.add(btnPagarCuota);
-
-        // Incorporamos el menu a la ventana
         add(menu, BorderLayout.CENTER);
 
-        // Incorporar componentes de audio al panel
+        // La barra conserva los botones originales y agrega los accesos solicitados.
+        JMenuBar barraMenu = new JMenuBar();
+        JMenu menuArriendos = new JMenu();
+        JMenuItem itemArrendar = new JMenuItem("Arrendar con cuotas");
+        JMenuItem itemPagar = new JMenuItem("Pagar cuotas");
+        menuArriendos.add(itemArrendar);
+        menuArriendos.add(itemPagar);
+        barraMenu.add(menuArriendos);
+        setJMenuBar(barraMenu);
+
+        JPanel panelAudio = new JPanel(new FlowLayout());
+        JToggleButton btnMute = new JToggleButton("Silenciar");
+        JSlider sliderVolumen = new JSlider(0, 100, Math.round(VOLUMEN_INICIAL * 100));
+        JLabel lblVolumen = new JLabel(sliderVolumen.getValue() + "%");
         panelAudio.add(btnMute);
         panelAudio.add(sliderVolumen);
         panelAudio.add(lblVolumen);
-
-        // Incorporar panel a la ventana
         add(panelAudio, BorderLayout.SOUTH);
 
-        // Configuramos los eventos
-        btnCliente.addActionListener(e -> {
-            
-            abrirVentana(new ClienteView(this));
+        btnCliente.addActionListener(e -> abrirCliente());
+        btnArriendoCuota.addActionListener(e -> abrirArriendo());
+        btnPagarCuota.addActionListener(e -> abrirPagos());
+        itemArrendar.addActionListener(e -> abrirArriendo());
+        itemPagar.addActionListener(e -> abrirPagos());
+
+        btnMute.addActionListener(e -> {
+            musica.setMute(btnMute.isSelected());
+            btnMute.setText(btnMute.isSelected() ? "Activar sonido" : "Silenciar");
         });
 
-        btnArriendoCuota.addActionListener(e -> {
-
-            abrirVentana(new ArriendoConCuotaView(this));
+        sliderVolumen.addChangeListener(e -> {
+            musica.setVolumen(sliderVolumen.getValue() / 100.0f);
+            lblVolumen.setText(sliderVolumen.getValue() + "%");
         });
 
-        btnPagarCuota.addActionListener(e -> {
-
-            abrirVentana(new PagarCuotaView(this));
-        });
-
-        // Liberar recursos al cerrar la aplicación
         addWindowListener(new WindowAdapter() {
-
             @Override
             public void windowClosing(WindowEvent e) {
                 musica.detener();
@@ -122,69 +104,34 @@ public class MainView extends JFrame{
             }
         });
 
-        // Configuración del evento de silencio
-        btnMute.addActionListener(e -> {
-
-            musica.setMute(btnMute.isSelected());
-
-            if (btnMute.isSelected()) {
-                btnMute.setText("Activar sonido");
-            } else {
-                btnMute.setText("Silenciar");
-            }
-        });
-
-        // Configuración del evento de volumen
-        sliderVolumen.addChangeListener(e -> {
-
-            float volumen = sliderVolumen.getValue() / 100.0f;
-
-            musica.setVolumen(volumen);
-
-            lblVolumen.setText(sliderVolumen.getValue() + "%");
-        });
-
-        // Ajustar tamaño y centrar ventana
         pack();
-        setLocationRelativeTo(null);        
-
-        // Iniciar animación
+        setLocationRelativeTo(null);
         logo.iniciar();
-
-        // Iniciar música sin volumen
-        musica.setVolumen(VOLUMEN_INICIAL); // NOTA: por ahora iniciaré con 50% de volumen, pero si quisiera iniciar sin volumen, hay que reemplazar por 0.0f
+        musica.setVolumen(VOLUMEN_INICIAL);
         musica.reproducir(MUSICA_MENU);
-        
-        // musica.reproducir(MUSICA_MENU);
-
-        // Aumentar progresivamente el volumen
-        // musica.fadeIn(VOLUMEN_INICIAL, DURACION_FADE_IN); // NOTA: Por ahora, no usaré fade in.
     }
 
-    /**
-     * Abre un diálogo modal, reduce temporalmente el volumen
-     * de la música y detiene la animación del menú.
-     */
+    private void abrirCliente() {
+        abrirVentana(new ClienteView(this, clientes, repository));
+    }
+
+    private void abrirArriendo() {
+        abrirVentana(new ArriendoConCuotaView(
+                this, clientes, vehiculos, arriendos, repository));
+    }
+
+    private void abrirPagos() {
+        abrirVentana(new PagarCuotaView(this, clientes, arriendos, repository));
+    }
+
     private void abrirVentana(JDialog ventana) {
-
-        // Guardar el volumen configurado por el usuario
         float volumenAnterior = musica.getVolumen();
-
-        // Aplicar audio ducking
         musica.setVolumen(volumenAnterior * FACTOR_DUCKING);
-
-        // Detener la animación
         logo.detener();
-
         try {
             ventana.setVisible(true);
-
         } finally {
-
-            // Restaurar el volumen anterior
             musica.setVolumen(volumenAnterior);
-
-            // Reanudar la animación
             logo.iniciar();
         }
     }

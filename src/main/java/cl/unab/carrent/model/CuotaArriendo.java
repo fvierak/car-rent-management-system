@@ -7,52 +7,53 @@ public class CuotaArriendo {
     private boolean pagada;
     private final ArriendoCuota arriendoCuota;
 
-    // Nota: Tuve que hacer modificaciones a este constructor con respecto a lo que decía el diagrama UML del enunciado.
-        // Para que cada cuota supiera de la existencia de la lista de cuotas en la que se encuentra 
-        // y así poder iterar por los elementos (cuotas) de dicha lista.
     public CuotaArriendo(int numCuota, int valorCuota, ArriendoCuota arriendoCuota) {
-        
-        this.numCuota = numCuota;
-        this.valorCuota = valorCuota;
-        this.pagada = false;
+        this(numCuota, valorCuota, false, arriendoCuota);
+    }
+
+    /** Constructor usado al recuperar una cuota que ya puede estar pagada. */
+    public CuotaArriendo(int numCuota, int valorCuota, boolean pagada,
+            ArriendoCuota arriendoCuota) {
+        if (arriendoCuota == null) {
+            throw new IllegalArgumentException("La cuota debe pertenecer a un arriendo.");
+        }
+        setNumCuota(numCuota);
+        setValorCuota(valorCuota);
+        setPagada(pagada);
         this.arriendoCuota = arriendoCuota;
     }
 
+    /** Paga la cuota indicada dentro del arriendo y evita volver a pagarla. */
     public boolean pagarCuota(int cuotaApagar) {
-        // operación que recibe la cuota a pagar y busca la cuota en la lista respectiva. 
-        // Si la encuentra, el método actualiza el atributo pagada con True y retorna un true, 
-        // en caso contrario, retorna un false.
-        boolean encontrada = false;
-
-        for (CuotaArriendo cuota : this.arriendoCuota.getListaCuotas()) {
-
-            if (cuotaApagar == cuota.numCuota) {
-                
+        for (CuotaArriendo cuota : arriendoCuota.getListaCuotas()) {
+            if (cuota.getNumCuota() == cuotaApagar) {
+                if (cuota.isPagada()) {
+                    return false;
+                }
                 cuota.pagada = true;
-                encontrada = true;
-
                 return true;
             }
         }
-
-        if (encontrada == false) {
-
-            System.out.println("Cuota no encontrada");
-        }
-
         return false;
     }
 
     @Override
     public String toString() {
-        return "CuotaArriendo [numCuota=" + numCuota + ", valorCuota=" + valorCuota + ", pagada=" + pagada + "]";
+        return "Cuota " + numCuota + " - $" + valorCuota
+                + (pagada ? " - Pagada" : " - Pendiente");
     }
 
     public void setNumCuota(int numCuota) {
+        if (numCuota < 1) {
+            throw new IllegalArgumentException("El número de cuota debe ser mayor que cero.");
+        }
         this.numCuota = numCuota;
     }
 
     public void setValorCuota(int valorCuota) {
+        if (valorCuota < 0) {
+            throw new IllegalArgumentException("El valor de la cuota no puede ser negativo.");
+        }
         this.valorCuota = valorCuota;
     }
 
@@ -66,5 +67,9 @@ public class CuotaArriendo {
 
     public boolean isPagada() {
         return pagada;
+    }
+
+    public void setPagada(boolean pagada) {
+        this.pagada = pagada;
     }
 }

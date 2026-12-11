@@ -7,15 +7,27 @@ public class Cliente {
     private boolean vigente;
 
     public Cliente(String cedula, String nombre) {
+        this(cedula, nombre, true);
+    }
 
-        this.cedula = cedula;
-        this.nombre = nombre;
-        this.vigente = true;
+    public Cliente(String cedula, String nombre, boolean vigente) {
+        setCedula(cedula);
+        setNombre(nombre);
+        this.vigente = vigente;
+    }
+
+    /** Valida el formato habitual de una cédula chilena sin puntos. */
+    public boolean validarCedula(String cedula) {
+        return cedula != null && cedula.trim().matches("[0-9]{7,8}-[0-9kK]");
+    }
+
+    public boolean validarNombre(String nombre) {
+        return nombre != null && !nombre.trim().isEmpty();
     }
 
     @Override
     public String toString() {
-        return "Cliente [cedula=" + cedula + ", nombre=" + nombre + ", vigente=" + vigente + "]";
+        return nombre + " (" + cedula + ")";
     }
 
     public String getCedula() {
@@ -23,7 +35,10 @@ public class Cliente {
     }
 
     public void setCedula(String cedula) {
-        this.cedula = cedula;
+        if (!validarCedula(cedula)) {
+            throw new IllegalArgumentException("La cédula debe tener el formato 12345678-9.");
+        }
+        this.cedula = cedula.trim().toUpperCase();
     }
 
     public String getNombre() {
@@ -31,7 +46,10 @@ public class Cliente {
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        if (!validarNombre(nombre)) {
+            throw new IllegalArgumentException("El nombre es obligatorio.");
+        }
+        this.nombre = nombre.trim();
     }
 
     public boolean getVigente() {
