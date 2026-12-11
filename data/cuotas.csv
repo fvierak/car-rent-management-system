@@ -5,3 +5,9 @@ numArriendo,numCuota,valorCuota,pagada
 1,4,750000,false
 1,5,750000,false
 1,6,750000,false
+2,1,125000,true
+2,2,125000,true
+2,3,125000,false
+2,4,125000,false
+2,5,125000,false
+2,6,125000,false
