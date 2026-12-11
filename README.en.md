@@ -32,7 +32,7 @@ Car Rent is a desktop application built as an academic project at Universidad An
 - **Customers.** Records a customer ID, name, and active status. The form rejects duplicate IDs and blank names. The ID format accepts 7 or 8 digits followed by a hyphen and a digit or K. Validation checks the format.
 - **Rentals.** Requires an active customer and an available vehicle (`D`). It validates a calendar date in day-month-year format and requires positive integers for rental days and the daily rate. It calculates the total as days multiplied by the daily rate, assigns the next number after the highest loaded ID, and marks the vehicle as rented (`A`).
 - **Installments and payments.** Generates 1 to 6 unpaid installments. It distributes the integer remainder across the first installments to preserve the total. Users can pay the first installment from the rental form or select an unpaid installment in the payment window. The model rejects a second payment for the same installment. The payment window filters rentals by customer and clears its table when the selection changes.
-- **Main menu.** Provides access to all three workflows, a logo animated with Java 2D, and looping WAV audio with volume and mute controls. Opening a dialog temporarily lowers the volume and pauses the animation.
+- **Main menu.** Provides access to all three workflows, a retro driving animation drawn in Java 2D with a road in perspective, and looping WAV audio with volume and mute controls. Opening a dialog temporarily lowers the volume and pauses the animation.
 
 ## Technology stack
 
@@ -115,7 +115,7 @@ The repository contains no automated test suite. I successfully tested customer 
 
 I, Felipe Viera Klein, led development and defined the requirements, technical constraints, architecture, and scope. I carried out most of the initial design, project structure, domain modeling, business logic, and interface development, using ChatGPT for technical questions, and learning.
 
-OpenAI Codex joined in the final stage and contributed to validation review, technical checks, and documentation. I manually verified the UI workflows, business operations, and data persistence.
+OpenAI Codex joined in the final stage and contributed to validation review, technical checks, the main menu graphics update, and documentation. I manually verified the UI workflows, business operations, and data persistence.
 
 ## Technical concepts demonstrated
 
@@ -137,4 +137,4 @@ The main menu music is **A Synthetic Device**, composed by **Reed (Damage / TRSI
 
 ## Author
 
-**Felipe Viera Klein** · Universidad Andrés Bello (UNAB) · [GitHub](https://github.com/fvierak)
+**Felipe Viera Klein** · Universidad Andrés Bello (UNAB) · [GitHub](https://github.com/fvierak) · [LinkedIn](https://www.linkedin.com/in/felipevk/)

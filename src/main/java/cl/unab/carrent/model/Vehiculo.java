@@ -10,6 +10,10 @@ public class Vehiculo {
         setCondicion(condicion);
     }
 
+    public void emitirMensaje(String mensaje, int tipo) {
+        MensajesModelo.emitir(getClass(), mensaje, tipo);
+    }
+
     public boolean validarPatente(String patente) {
         return patente != null && !patente.trim().isEmpty();
     }

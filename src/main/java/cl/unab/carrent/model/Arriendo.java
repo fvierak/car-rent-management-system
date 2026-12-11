@@ -26,7 +26,15 @@ public class Arriendo {
         if (!validarPrecioDiario(precioDia)) {
             throw new IllegalArgumentException("El precio diario debe ser mayor que cero.");
         }
-        return precioDia * diasArriendo;
+        long monto = (long) precioDia * diasArriendo;
+        if (monto > Integer.MAX_VALUE) {
+            throw new IllegalArgumentException("El monto del arriendo supera el máximo permitido.");
+        }
+        return (int) monto;
+    }
+
+    public void emitirMensaje(String mensaje, int tipo) {
+        MensajesModelo.emitir(getClass(), mensaje, tipo);
     }
 
     public boolean evaluarArriendo() {

@@ -91,7 +91,7 @@ public class PagarCuotaView extends JDialog {
         lstArriendos = new JList<>(modeloArriendos);
         lstArriendos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         JScrollPane scrollArriendos = new JScrollPane(lstArriendos);
-        scrollArriendos.setPreferredSize(new Dimension(180, 200));
+        scrollArriendos.setPreferredSize(new Dimension(260, 200));
         panelArriendos.add(scrollArriendos, BorderLayout.CENTER);
         gbc.gridx = 0;
         gbc.gridy = 2;

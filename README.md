@@ -32,7 +32,7 @@ Car Rent es una aplicación de escritorio desarrollada como proyecto académico 
 - **Clientes.** Registra la cédula, el nombre y la vigencia. El formulario rechaza cédulas duplicadas y nombres vacíos. La cédula admite 7 u 8 dígitos, guion y un dígito o K. La validación comprueba el formato.
 - **Arriendos.** Requiere un cliente vigente y un vehículo disponible (`D`). Valida una fecha de calendario con formato día-mes-año y solicita días y precio diario como enteros positivos. Calcula el monto como días por precio diario, asigna el siguiente número a partir del mayor ID cargado y cambia el vehículo a arrendado (`A`).
 - **Cuotas y pagos.** Genera de 1 a 6 cuotas inicialmente pendientes. Reparte el residuo entero entre las primeras cuotas para conservar el total. Permite pagar la primera cuota desde el formulario de arriendo o marcar una cuota pendiente desde la ventana de pagos. El modelo rechaza un segundo pago de la misma cuota. La ventana de pagos filtra los arriendos por cliente y limpia la tabla al cambiar de selección.
-- **Menú principal.** Ofrece accesos a los tres flujos, un logo animado dibujado con Java 2D y música WAV en bucle, con volumen ajustable y opción de silencio. Al abrir un diálogo, baja temporalmente el volumen y pausa la animación.
+- **Menú principal.** Ofrece accesos a los tres flujos, una animación automovilística retro en Java 2D con carretera en perspectiva y música WAV en bucle, con volumen ajustable y opción de silencio. Al abrir un diálogo, baja temporalmente el volumen y pausa la animación.
 
 ## Stack tecnológico
 
@@ -115,7 +115,7 @@ El repositorio no contiene una suite de pruebas automatizadas. Se realizó prueb
 
 Yo, Felipe Viera Klein, dirigí el desarrollo y definí los requisitos, las restricciones técnicas, la arquitectura y el alcance. Desarrollé principalmente el diseño inicial, la estructura, el modelo de dominio, la lógica de negocio y la interfaz, con ChatGPT como apoyo para consultas técnicas y aprendizaje.
 
-OpenAI Codex se incorporó en la etapa final y contribuyó a la revisión de validaciones, las pruebas técnicas y la documentación. Se verificó manualmente los flujos de interfaz, las operaciones del negocio y la persistencia.
+OpenAI Codex se incorporó en la etapa final y contribuyó a la revisión de validaciones, las pruebas técnicas, la adaptación gráfica del menú y la documentación. Se verificó manualmente los flujos de interfaz, las operaciones del negocio y la persistencia.
 
 ## Conceptos técnicos demostrados
 
@@ -137,4 +137,4 @@ La música del menú principal es **A Synthetic Device**, compuesta por **Reed (
 
 ## Autor
 
-**Felipe Viera Klein** · Universidad Andrés Bello (UNAB) · [GitHub](https://github.com/fvierak)
+**Felipe Viera Klein** · Universidad Andrés Bello (UNAB) · [GitHub](https://github.com/fvierak) · [LinkedIn](https://www.linkedin.com/in/felipevk/)

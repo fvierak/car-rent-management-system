@@ -63,7 +63,7 @@ public class MainView extends JFrame {
 
         // La barra conserva los botones originales y agrega los accesos solicitados.
         JMenuBar barraMenu = new JMenuBar();
-        JMenu menuArriendos = new JMenu();
+        JMenu menuArriendos = new JMenu("Arriendos");
         JMenuItem itemArrendar = new JMenuItem("Arrendar con cuotas");
         JMenuItem itemPagar = new JMenuItem("Pagar cuotas");
         menuArriendos.add(itemArrendar);

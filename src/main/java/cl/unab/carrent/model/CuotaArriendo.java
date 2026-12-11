@@ -43,15 +43,27 @@ public class CuotaArriendo {
                 + (pagada ? " - Pagada" : " - Pendiente");
     }
 
+    public void emitirMensaje(String mensaje, int tipo) {
+        MensajesModelo.emitir(getClass(), mensaje, tipo);
+    }
+
+    public boolean validarNumCuota(int numCuota) {
+        return numCuota >= 1;
+    }
+
+    public boolean validarValorCuota(int valorCuota) {
+        return valorCuota >= 0;
+    }
+
     public void setNumCuota(int numCuota) {
-        if (numCuota < 1) {
+        if (!validarNumCuota(numCuota)) {
             throw new IllegalArgumentException("El número de cuota debe ser mayor que cero.");
         }
         this.numCuota = numCuota;
     }
 
     public void setValorCuota(int valorCuota) {
-        if (valorCuota < 0) {
+        if (!validarValorCuota(valorCuota)) {
             throw new IllegalArgumentException("El valor de la cuota no puede ser negativo.");
         }
         this.valorCuota = valorCuota;

@@ -30,8 +30,10 @@ public class ArriendoCuota extends Arriendo {
             return false;
         }
 
+        // Generar primero deja el arriendo intacto si el monto supera el rango.
+        ArrayList<CuotaArriendo> cuotasGeneradas = generarCuotas(precioDia);
         this.precioDia = precioDia;
-        this.listaCuotas = generarCuotas(precioDia);
+        this.listaCuotas = cuotasGeneradas;
         getVehiculo().setCondicion('A');
         return true;
     }
@@ -86,5 +88,12 @@ public class ArriendoCuota extends Arriendo {
 
     public ArrayList<CuotaArriendo> getListaCuotas() {
         return listaCuotas;
+    }
+
+    @Override
+    public String toString() {
+        String patente = getVehiculo() == null ? "Sin vehículo" : getVehiculo().getPatente();
+        return "N° " + getNumArriendo() + " · " + getFecArr() + " · " + patente
+                + " · " + cantCuotas + (cantCuotas == 1 ? " cuota" : " cuotas");
     }
 }

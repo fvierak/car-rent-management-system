@@ -21,6 +21,10 @@ public class Cliente {
         return cedula != null && cedula.trim().matches("[0-9]{7,8}-[0-9kK]");
     }
 
+    public void emitirMensaje(String mensaje, int tipo) {
+        MensajesModelo.emitir(getClass(), mensaje, tipo);
+    }
+
     public boolean validarNombre(String nombre) {
         return nombre != null && !nombre.trim().isEmpty();
     }

@@ -50,12 +50,14 @@ classDiagram
         -boolean vigente
         +validarCedula(String cedula) boolean
         +validarNombre(String nombre) boolean
+        +emitirMensaje(String mensaje, int tipo)
     }
     class Vehiculo {
         -String patente
         -char condicion
         +validarCondicion(char condicion) boolean
         +setCondicion(char condicion)
+        +emitirMensaje(String mensaje, int tipo)
     }
     class Arriendo {
         -int numArriendo
@@ -64,6 +66,7 @@ classDiagram
         +evaluarArriendo() boolean
         +obtenerMontoApagar(int precioDia) int
         +validarFechaArriendo(String fecha) boolean
+        +emitirMensaje(String mensaje, int tipo)
     }
     class ArriendoCuota {
         -int cantCuotas
@@ -72,6 +75,7 @@ classDiagram
         +ingresarArriendoConCuota(int precioDia) boolean
         +generarCuotas(int precioDia) ArrayList~CuotaArriendo~
         +validarCantCuotas(int cantCuotas) boolean
+        +toString() String
     }
     class CuotaArriendo {
         -int numCuota
@@ -79,6 +83,9 @@ classDiagram
         -boolean pagada
         +pagarCuota(int cuotaApagar) boolean
         +isPagada() boolean
+        +validarNumCuota(int numCuota) boolean
+        +validarValorCuota(int valorCuota) boolean
+        +emitirMensaje(String mensaje, int tipo)
     }
 
     Arriendo <|-- ArriendoCuota
